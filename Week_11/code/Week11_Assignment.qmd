@@ -183,7 +183,7 @@ get_height_from_weight(907.2, b = 0.32)
 
 ```
 
-### 4. Default Arguments (15 points) DONE!
+### 4. Default Arguments (15 points) \<- DONE!
 
 This is a follow up to `Question 2: Use and Modify`.
 
@@ -207,7 +207,7 @@ get_mass_from_length(16)
 
 ```
 
-### 5. Combining Functions (20 points)
+### 5. Combining Functions (20 points) \<- DONE
 
 This is a follow up to `Question 4: Default Arguments`.
 
@@ -258,11 +258,31 @@ c.  Create a new function based on the function you created in (a); in this new 
     Remake the same plot as from (b) using your new function. Save your plot as a .png file using `ggsave()` in the appropriate sub-directory.
 
 ```{r}
+#I did not save this problem on accident and lost it. I cannot figure it out now so i did use AI to try to have it explain it to me- it was not helpful.
+
 #a
+make_plot <- function(df, color_col) {
+  ggplot(data = df, mapping = aes(x = area, y+ count, color = geom_point(size = 3)))
+}
+
+make_plot(count_data, "state")
+make_plot(count_data, "site")
+
+ggsave("figures/count_by_site.png", plot = make_plot)
 
 #b
+make_scatter <- make_plot(count_data, site)
+make_scatter
+
+ggsave("figures/count_by_site.png", plot = make_scatter)
+
 
 #c
+remake_plot <- function(df, x_col, y_col, color_col, x_label, y_label) {
+  ggplot(data = df, mapping = aes(x = x_col, y = y_col, color = color_col)) +
+    geom_point(size = 3) +
+    labs(x = x_label, y = y_label)
+}
 
 ```
 

@@ -32,7 +32,7 @@ November 17 before class
 
 # Assignment Exercises
 
-### 1. Choice Operators (10 pts)
+### 1. Choice Operators (10 pts) -\> DONE!
 
 Create the following variables by running the code chunk below.
 
@@ -62,13 +62,13 @@ e.  `x` times `w` is between 13.2 and 13.5
 !"purple" %in% c(colors)
 
 #c
-
+masses > 40
 
 #d
 w > x | y > z
 
 #e
-x * w 
+x * w >= 13.2 & x * w <= 13.5
 ```
 
 ### 2. Using `dplyr` Choice Functions (20 points)
@@ -77,7 +77,14 @@ For this question, we will be using functions from `dplyr` (part of the `tidyver
 
 First, create an object called `crab_size` and assign the value 17 to it.
 
-a.  Use the `if_else` function from `dplyr` to say that a crab that is larger than or equal to 20 is "large" and a crab that is smaller than 20 is "small."
+```{r}
+library(lterdatasampler)
+library(tidyverse)
+
+crab_size <- 17
+```
+
+a.  Use the `if_else` function from `dplyr` to say that a crab that is larger than or equal to 20 is "large" and a crab that is smaller than 20 is "small.
 
 b.  Use the `case_when` function to say that if a crab is greater than or equal to 20, it is "large;" if greater than or equal to 10 but less than 20, it is "medium;" and if it is smaller than 10, it is "small." Make sure that your `crab_size` object is still set to 17.
 
@@ -89,23 +96,87 @@ d.  Now use the `case_when` function inside a `mutate` function to create a new 
 
     I've placed my new column next to the size column for the sake of the answer key; you don't need to do this.
 
-### 3. If/Else Statements (20 points)
+```{r}
+#a
+if_else(crab_size <= "20",
+        true = "small",
+        false = "large")
+
+#b
+case_when(crab_size < 10 ~ "small", 
+          crab_size >= 10 & crab_size < 20 ~ "medium",
+          crab_size >= 20 ~ "large")
+
+#c
+head(pie_crab)
+and_vertebrates %>%
+  mutate(group = if_else(str_detect(species, "salamander"), "amphibian", "fish"),
+         .after = species)
+
+#d
+and_vertebrates %>%
+  mutate(ForestType = case_when(section == "CC" ~ "Clear Cut",
+                                section == "OG" ~ "Old Growth",
+                                .default = NA),
+         .after = section)
+```
+
+### 3. If/Else Statements (20 points) \<- DONE
 
 a.  Complete the following `if` statement so that if `age_class` is equal to "sapling" it sets `y` to 10, if `age_class` is equal to "seedling" it sets `y` to 5, and if `age_class` is something else it sets `y` to 0.
 
-```{r}
-age_class <- "adult"
-if (){
-
-}
-y
-```
+<!-- -->
 
 b.  Convert your conditional statement from (a) into a function that takes `age_class` as an argument and returns `y`. Call this function 5 times, once with each of the following values for `age_class`: "sapling", "seedling", "adult", "mature", "established".
 
 c.  Write a function called `predict_value` that takes a single argument `x`. If `x` is greater than 0 and less than 15, return `y = 6 + 0.8 * x`. If `x` is greater than or equal to 15 and less than 30, return `y = 5 + 0.75 * x`. In all other cases, return `y = NA`. Call the function three times, with `5`, `26`, and `-2` as the input.
 
-### 4. Size Estimates by Name (20 points)
+```{r}
+#a
+age_class <- "adult"
+if (age_class == "sapling"){
+  y <- 10
+} else if (age_class == "seedling") {
+  y <- 5
+} else {
+  y <- 0
+}
+
+#b
+age_class_value <- function(age_class){
+  if (age_class == "sapling") {
+    y <- 10
+    } else if (age_class == "seedling") {
+      y <- 5
+      } else {
+        y <- 0
+        }
+  return (y)
+}
+
+age_class_value("sapling")
+age_class_value("seedling")
+age_class_value("adult")
+age_class_value("mature")
+age_class_value("established")
+
+
+#c
+predict_value <- function(x) {
+  if ((x > 0) & (x < 15)) {
+    y <- 6 + 0.8 * x
+  } else if ((x >= 15) & (x < 30)) {
+  } else {
+    y <- NA
+  }
+  return (y)
+}
+predict_value(5)
+predict_value(26)
+predict_value(-2)
+```
+
+### 4. Size Estimates by Name (20 points) \<- DONE
 
 This is a follow up to "Use and Modify" from Assignment 11.
 
@@ -132,6 +203,26 @@ b.  A *Theropoda* that is 8 meters long.
 c.  A *Sauropoda* that is 12 meters long.
 d.  An *Ankylosauria* that is 13 meters long.
 
+```{r}
+get_mass_from_length_by_name <- function(length, name) {
+  if (name == "Stegosauria") {
+    mass <- 10.95 * length ^ 2.64
+  } else if (name == "Theropoda") {
+    mass <- 0.73 * length ^ 3.63
+  } else if (name == "Sauropoda") {
+    mass <- 214.44 * length ^ 1.46
+  } else {
+    mass <- NA
+  }
+  return(mass)
+}
+
+get_mass_from_length_by_name(10, "Stegosauria")
+get_mass_from_length_by_name(8, "Theropoda")
+get_mass_from_length_by_name(12, "Sauropoda")
+get_mass_from_length_by_name(13, "Ankylosauria")
+```
+
 *Challenge 1 (optional)*: If the name is not one of values that have a and b values print warning that it doesn't know how to convert that group that includes that groups name in a message like "No known estimation for Ankylosauria." You can use the function `warning("your warning text")` to print a warning and the function `paste()` to combine text with a value from a variable such as `paste("My name is", name)`. Doing this successfully will modify your answer to (d), which is fine.
 
 *Challenge 2 (optional)*: Change your function so that it uses two different values of `a` and `b` for *Stegosauria*. When *Stegosauria* is greater than 8 meters long use the equation above. When it is 8 meters long or less, use `a = 8.5` and `b = 2.8`. Run the function for a *Stegosauria* that is 6 meters long.
@@ -148,17 +239,22 @@ if (name == "Stegosauria") {
 } else if ...
 ```
 
-### 5. Putting It All Together: Portal Rodents (30 points)
+### 5. Putting It All Together: Portal Rodents (30 points) \<- Done!
 
 In this question, you will combine choice functions with joins, strings, and plotting. Load the `tidyverse` if you haven't already.
 
 Download the following Portal data tables using code below (modify the `destfile` arguments to point to the correct sub-directory) to get started.
 
 ```{r}
-# download.file(url = "https://ndownloader.figshare.com/files/2292172",
-#   destfile = "surveys.csv")
-# download.file(url = "https://ndownloader.figshare.com/files/3299483",
-#   destfile = "species.csv")
+download.file(url = "https://ndownloader.figshare.com/files/2292172",
+destfile = "surveys.csv")
+
+download.file(url = "https://ndownloader.figshare.com/files/3299483",
+  destfile = "species.csv")
+
+surveys <- read_csv("surveys.csv")
+
+species <- read_csv("species.csv")
 ```
 
 a.  Join `surveys` and `species` together so that each survey record has the genus, species, and taxa information. Keep only rodents (`taxa` is "Rodent"). Then, use a `stringr` function to add a column called `scientific_name` that combines `genus` and `species` with a space between them (e.g., "Dipodomys merriami"). Save the result as an object called `rodents`.
@@ -183,6 +279,46 @@ d.  Use `case_when` inside a `mutate` to add a column called `weight_class` with
 e.  Using `rodents`, remove the individuals with an "unknown" weight class and count the number of individuals in each `year`, `season`, and `weight_class`. Then, make a line plot with `year` on the x-axis, the count on the y-axis, lines colored by `weight_class`, and a separate panel for each `season`. Give your plot informative axis labels and use a theme of your choice.
 
     In a sentence or two, describe one pattern you see in the plot.
+
+```{r}
+#a
+rodents <- left_join(surveys, species, join_by(species_id)) |>
+  filter(taxa == "Rodent") |>
+  mutate(scientific_name = str_c(genus, species, sep = " "))
+
+#b
+rodents <- rodents |>
+  mutate(id_level = if_else(str_detect(scientific_name, "sp\\.$"),
+                            "genus only", "species"))
+rodents |> count(id_level)
+
+#c
+rodents <- rodents |>
+  mutate(season = if_else(month %in% 4:9, "warm", "cool"))
+
+#d
+rodents <- rodents |>
+  mutate(weight_class = case_when(
+    is.na(weight) ~ "unknown",
+    weight < 20 ~ "small",
+    weight < 50 ~ "medium",
+    .default = "large"
+  ))
+
+#e
+rodent_counts <- rodents |>
+  filter(weight_class != "unknown") |>
+  count(year, season, weight_class)
+ggplot(rodent_counts, aes(x = year, y = n, color = weight_class)) + 
+  geom_line() +
+  facet_wrap(~season) +
+  labs(x = "Year",
+       y = "Number of Individuals Captured",
+       color = "Weight Class",
+       title = "Rodent Captures by Weight Class, Year, and Season") +
+  theme_light()
+
+```
 
 ### 6. Challenge: A "Safe" Tidyverse Function (OPTIONAL)
 

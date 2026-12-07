@@ -85,8 +85,8 @@ c.  Complete the code below so that it prints out the name of each bird one line
 ```{r}
 birds <- c("robin", "woodpecker", "blue jay", "sparrow")
 
-for (i in 1:length(_________)){
- print(birds[__])
+for (i in 1:length(birds)){
+ print(birds[i])
 }
 ```
 
@@ -94,11 +94,12 @@ d.  Complete the code below so that it stores one area for each radius.
 
 ```{r}
 radius <- c(1.3, 2.1, 3.5)
-# areas <- vector(_____ = "numeric", length = ______)
-# for (__ in 1:length(________)){
-#   areas[__] <- pi * radius[i] ^ 2
-# }
-# areas
+
+areas <- vector(mode = "numeric", length = length(radius))
+for (i in 1:length(radius)){
+  areas[i] <- pi * radius[i] ^ 2
+  }
+areas
 ```
 
 e.  Complete the code below to calculate an area for each pair of `lengths` and `widths`, store the areas in a vector, and after they are all calculated print them out:
@@ -106,11 +107,12 @@ e.  Complete the code below to calculate an area for each pair of `lengths` and 
 ```{r}
 lengths <- c(1.1, 2.2, 1.6)
 widths <- c(3.5, 2.4, 2.8)
-# areas <- vector(length = __________)
-# for (i in _____) {
-#   areas[__] <- lengths[__] * widths[__]
-# }
-# areas
+
+areas <- vector(length = length(widths))
+for (i in 1:length(widths)) {
+  areas[i] <- lengths[i] * widths[i]
+  }
+areas
 ```
 
 ### 2. Size Estimates by Name (30 pts)

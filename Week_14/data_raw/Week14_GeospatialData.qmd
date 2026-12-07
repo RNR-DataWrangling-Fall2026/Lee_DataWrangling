@@ -416,8 +416,8 @@ One newer development is a package called `tidyterra`, which allows `ggplot2` to
 We won't go into detail here, but I wanted to include some code as a demonstration of how you could make the same plot using `ggplot2`.
 
 ```{r tidyterra}
-# Install tidyterra
-# install.packages("tidyterra")
+#Install tidyterra
+install.packages("tidyterra")
 
 # Load ggplot2 and tidyterra, which lets ggplot2 work with terra objects
 library(ggplot2)

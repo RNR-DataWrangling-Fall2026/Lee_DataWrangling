@@ -41,7 +41,7 @@ Nov 24 before class
 Be sure to load the `tidyverse` to use later in the assignment.
 
 ```{r}
-
+library(tidyverse)
 ```
 
 ### 1. For Loop Basics (30 pts)
@@ -50,28 +50,44 @@ Complete the following tasks.
 
 **HINT!** I recommend copying the commented code and making changes to the copy. That way, if you have made edits that you haven't kept track of, you have the original code to start over as needed.
 
+```{r}
+# copy of comment code:
+#numbers <- c(1, 2, 3, 4, 5)
+# for (number in numbers){
+#  print(number)
+# }
+```
+
 a.  The code below prints the numbers 1 through 5 one line at a time. Modify it to print each of these numbers multiplied by 3.
 
 ```{r}
 numbers <- c(1, 2, 3, 4, 5)
-# for (number in numbers){
-#   print(number)
-# }
+
+for (number in numbers){
+  tripled <- 3 * numbers  
+  print(tripled)
+ }
 ```
 
 b.  Write a for loop that loops over the following vector and prints out the mass in kilograms (`mass_kg = mass_lb / 2.2`)
 
 ```{r}
 mass_lbs <- c(2.2, 3.5, 9.6, 1.2)
+
+for (mass in mass_lbs){
+  mass_kg <- mass_lbs / 2.2  
+  print(mass_kg)
+}
 ```
 
 c.  Complete the code below so that it prints out the name of each bird one line at a time.
 
 ```{r}
-# birds <- c("robin", "woodpecker", "blue jay", "sparrow")
-# for (i in 1:length(_________)){
-#   print(birds[__])
-# }
+birds <- c("robin", "woodpecker", "blue jay", "sparrow")
+
+for (i in 1:length(_________)){
+ print(birds[__])
+}
 ```
 
 d.  Complete the code below so that it stores one area for each radius.
@@ -114,6 +130,15 @@ a.  Use this function and a `for` loop to calculate the estimated mass for each 
 b.  Add the results in the vector back to the original data frame. Show the first few rows of the data frame using `head()`.
 c.  Calculate the mean mass for each `species` using `dplyr` (no `for` loops).
 
+```{r}
+#a
+
+#b
+
+#c
+
+```
+
 ### 3. Multi-file Analysis (20 pts)
 
 You have satellite collars on a number of different individuals and want to be able to quickly look at all of their recent movements at once. The data is posted daily to a URL that contains one csv file for each individual: [zip file](http://www.datacarpentry.org/semester-biology/data/individual_collar_data.zip)
@@ -124,6 +149,10 @@ Start your solution by:
 - Unzip it using the `unzip()` function
 - Obtain a list of all of the files with file names matching the pattern `"collar-data-.*.txt"` (using `list.files()`)
 
+```{r}
+
+```
+
 a.  Use a loop to load each of these files into R and make a line plot (using `geom_path()`) for each file with `long` on the `x` axis and `lat` on the `y` axis.
 
     Graphs, like other types of output, won't display inside a loop unless you explicitly display them, so you need put your `ggplot()` command inside a `print()` statement. Do this by saving the output of the ggplot function as an object and then printing that object.
@@ -133,6 +162,13 @@ a.  Use a loop to load each of these files into R and make a line plot (using `g
 b.  Add code to the loop to calculate the minimum and maximum latitude in the file, and store these values, along with the name of the file, in a data frame.
 
     Show the data frame as output.
+
+```{r}
+#a
+
+#b
+
+```
 
 ### 4. DNA or RNA (20 points)
 
@@ -176,6 +212,15 @@ e.  This time, instead of using the function, place the `if`-`else` portion of y
 f.  OPTIONAL: Use the function and `sapply` to create a vector of sequence types for the values in sequences
 
 g.  OPTIONAL: Use the function, and `mutate()` to create a data frame that includes a column of sequences and a column of their types. First, run the following line of code to turn the sequence vector into a dataframe.
+
+```{r}
+#c
+
+#d
+
+#e
+
+```
 
 ```{r}
 seq_df <- as.data.frame(sequences)

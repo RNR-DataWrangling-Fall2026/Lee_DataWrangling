@@ -121,6 +121,10 @@ This is a followup to "Size Estimates by Name" from last week.
 
 Download the `dinosaur_lengths.csv` file from D2L and place it in the correct directory. Read the file into R.
 
+```{r}
+read_csv(..)
+```
+
 Write a function `mass_from_length()` that uses the equation `mass <- a * length^b` to estimate the size of a dinosaur from its length. This function should take two arguments, `length` and `species`. For each of the following inputs for `species`, so use the associated `a` and `b` values to estimate the species mass using these equations:
 
 - *Stegosauria*: `mass = 10.95 * length ^ 2.64` ([Seebacher 2001](http://www.jstor.org/stable/4524171)).

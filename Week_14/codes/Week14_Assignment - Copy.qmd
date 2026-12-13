@@ -50,6 +50,20 @@ c.  Define a geographic extent object for the Himalayan region.
 
 d.  Crop the precipitation data to the Himalayan extent; what are the resulting dimensions?
 
+```{r}
+#a
+
+
+#b
+
+
+#c
+
+
+#d
+
+```
+
 ### 2. Printing Maps (20 points)
 
 Still working with the precipitation data, this exercise focuses on visualizing the data.
@@ -61,6 +75,16 @@ b.  Add a descriptive title to the plot.
 c.  Change the palette to that of `topo.colors` (use `?topo.colors` for details) and print the resultant plot.
 
 d.  Change the palette to one from [ColorBrewer](https://colorbrewer2.org) for sequential (continuous) data.
+
+```{r}
+#a 
+
+#b
+
+#c
+
+#d
+```
 
 ### 3. Working with Vector Data in `terra` (20 points)
 
@@ -76,6 +100,16 @@ c.  Plot the precipitation data, and add the points of the peaks onto the plot. 
 
 d.  Add labels to the points representing the peaks to the plot.
 
+```{r}
+#a
+
+#b
+
+#c
+
+#d
+```
+
 ### 4. Modifying Raster Values (20 points)
 
 a.  Load in the elevation data (`global_elevation.tif`). What are the units for these data?
@@ -85,6 +119,16 @@ b.  Convert the units of the raster to feet.
 c.  Crop the elevation data to the same geographic extent as precipitation data.
 
 d.  Plot the Himalayan elevation data.
+
+```{r}
+#a
+
+#b
+
+#c
+
+#d
+```
 
 ### 5. Converting Raster Objects to Spatial Vector Objects (20 points)
 
@@ -101,6 +145,20 @@ d.  Convert the logical raster from (c) to a polygon.
 e.  Plot the precipitation map with a partially transparent polygon on top shading out the low-elevation sites.
 
 f.  Save your final plot to the correct sub-directory in your RStudio Project.
+
+```{r}
+#a
+
+#b
+
+#c
+
+#d
+
+#e
+
+#f
+```
 
 ### 6. OPTIONAL: Making maps with `ggplot` and `tidyterra`
 

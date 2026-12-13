@@ -122,7 +122,7 @@ This is a followup to "Size Estimates by Name" from last week.
 Download the `dinosaur_lengths.csv` file from D2L and place it in the correct directory. Read the file into R.
 
 ```{r}
-read_csv(..)
+dinosaurs <- read_csv("../data_raw/dinosaur_lengths.csv")
 ```
 
 Write a function `mass_from_length()` that uses the equation `mass <- a * length^b` to estimate the size of a dinosaur from its length. This function should take two arguments, `length` and `species`. For each of the following inputs for `species`, so use the associated `a` and `b` values to estimate the species mass using these equations:
@@ -132,16 +132,45 @@ Write a function `mass_from_length()` that uses the equation `mass <- a * length
 - *Sauropoda*: `mass = 214.44 * length ^ 1.46` ([Seebacher 2001](http://www.jstor.org/stable/4524171)).
 - For any other value of `species`: `mass = 25.37 * length ^ 2.49`
 
+```{r}
+# Function:
+mass_from_lengths <- function(lengths, species) {
+  if (species == "Stegosauria") {
+    mass <- 10.95 * lengths ^ 2.64
+  } else if (species == "Theropoda") {
+    mass <- 0.73 * lengths ^ 3.63
+  } else if (species == "Sauropoda") {
+    mass <- 214.44 * lengths ^ 1.46
+  } else {
+    mass <- 25.37 * lengths ^ 2.49
+  }
+  return(mass)
+}
+```
+
 a.  Use this function and a `for` loop to calculate the estimated mass for each dinosaur, store the masses in a vector, and after all of the calculations are complete show the first few items in the vector using `head()`.
 b.  Add the results in the vector back to the original data frame. Show the first few rows of the data frame using `head()`.
 c.  Calculate the mean mass for each `species` using `dplyr` (no `for` loops).
 
 ```{r}
 #a
+masses <- vector(mode = "numeric", length = nrow(dinosaurs))
+
+for (i in 1:nrow(dinosaurs)) {
+  masses[i] <- mass_from_lengths(dinosaurs$lengths[i]
+                                ,dinosaurs$species[i])
+}
+head(masses)
 
 #b
+dinosaurs$mass <- mass
+head(dinosaurs)
+#i did have to have AI help me with this one, I am not sure why but it was very confusing to me, but I had it explain in detail how to do it so hopefully this makes sense?
 
 #c
+dinosaurs |>
+  dplyr::group_by(species) |>
+  dplyr::summarize(mean_mass = mean(mass, na.rm = TRUE))
 
 ```
 
@@ -156,6 +185,17 @@ Start your solution by:
 - Obtain a list of all of the files with file names matching the pattern `"collar-data-.*.txt"` (using `list.files()`)
 
 ```{r}
+# download file: did manually, but could use download.file() + destfile =
+
+dinosaurs <- read_csv("../data_raw/dinosaur_lengths.csv")
+
+# unzip file: 
+unzip(zipfile = "../data_raw/individual_collar_data.zip", exdir = "../data_raw/")
+
+#list of all "collar-data-.*.txt"
+collar_files <- list.files(path = "../data_raw/",
+                           pattern = "collar-data-.*.txt")
+print(collar_files)
 
 ```
 
@@ -171,9 +211,36 @@ b.  Add code to the loop to calculate the minimum and maximum latitude in the fi
 
 ```{r}
 #a
+file_names <- 
+  data.frame(file_name = vector("character", length = length(collar_files)),
+             max_lat = vector("numeric", length = length(collar_files)),
+             min_lat = vector("numeric", length = length(collar_files)))
+
+#for (i in 1:length(collar_files)){
+  #collar_data <- read_tsv("../data_raw/", collar_files[i])
+
+#collar_plot <-
+  #ggplot(collar_data, aes(x = long, y = lat)) +
+  #geom_path(aes(color = "lightblue", arrow = arrow(length = unit(0.2, "cm")))) +
+  #labs(x = "longitude", 
+       #y = "latitude",
+       #title = "collar_files")
+#print(collar_plot)
+#}
+# I did use a generic online example to make sure I used the right syntax for geom_path()
+# I cannot figure out how to creectly read in this file? Even with some posit and minor google research.
 
 #b
+#for (i in 1:length(collar_files)){
+#file_names <- collar_files[i]
+#min_lat[i] <- min(collar_data$lat)
+#max_lat[i] <- max(collar_data$lat)
+#}
+#min_max_lat <- data.frame(file = file_names,
+                          #min_lat = min_lat
+                          #max_lat = max_lat)
 
+# this was the best I could do for not being able to run the code above 
 ```
 
 ### 4. DNA or RNA (20 points)
@@ -188,7 +255,16 @@ a.  Write a function that determines if a sequence of base pairs is DNA, RNA, or
 
 ```{r}
 # write your function here
-
+dna_or_rna <- function(sequence) {
+  if(str_detect(sequence, "u")) {
+    output <- "RNA"
+  } else if (str_detect(sequence, "t")){
+    output <- "DNA"
+  } else {
+    output <- "UKNOWN"
+  }
+  return (output)
+}
 ```
 
 b.  Use the function to determine the sequence type for the following sequences.
@@ -197,6 +273,12 @@ b.  Use the function to determine the sequence type for the following sequences.
 seq1 <- "ttgaatgccttacaactgatcattacacaggcggcatgaagcaaaaatatactgtgaaccaatgcaggcg"
 seq2 <- "gauuauuccccacaaagggagugggauuaggagcugcaucauuuacaagagcagaauguuucaaaugcau"
 seq3 <- "gaaagcaagaaaaggcaggcgaggaagggaagaagggggggaaacc"
+```
+
+```{r}
+dna_or_rna(seq1)
+dna_or_rna(seq2)
+dna_or_rna(seq3)
 ```
 
 Before tackling the next questions (c-g), run the following code chunk to create a vector called sequences.
@@ -221,11 +303,37 @@ g.  OPTIONAL: Use the function, and `mutate()` to create a data frame that inclu
 
 ```{r}
 #c
+sequence_types <- vector(mode = "character", length = length(sequences))
+for (i in 1:length(sequences)) {
+  sequence_types[i] <- dna_or_rna(sequences[i])
+}
+sequence_types
 
 #d
-
+results <- data.frame()
+for (i in 1:length(sequences)) {
+  results <- rbind(results,
+                   data.frame(sequence = sequences[i],
+                              type = dna_or_rna(sequences[i])))
+}
+results
+ 
 #e
+results <- data.frame()
+for (i in 1:length(sequences)) {
+  if(str_detect(sequences[i], "u")) {
+    seq_type <- "RNA"
+  } else if (str_detect(sequences[i], "t")){
+    seq_type <- "DNA"
+  } else {
+    seq_type <- "UKNOWN"
+  }
+  results <- rbind(results,
+                   data.frame(sequence = sequences[i],
+                              type = seq_type))
+}
 
+results
 ```
 
 ```{r}

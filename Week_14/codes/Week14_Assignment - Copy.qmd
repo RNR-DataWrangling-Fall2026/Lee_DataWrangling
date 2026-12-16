@@ -52,16 +52,27 @@ d.  Crop the precipitation data to the Himalayan extent; what are the resulting 
 
 ```{r}
 #a
-
+# install.packages(terra)
+library(terra)
+packageVersion("terra")
+# I am using version 1.9.11
 
 #b
-
+precip <- rast("../data_raw/data_raw/image_files/global_precipitation.tif")
+precip
+#(EPSG:4326)
 
 #c
-
+# Top left: (40.37, 69.33)
+# Bottom right: (26.93, 97.15)
+him_ext <- ext(c(69.33, 97.15, 26.93, 40.37))
+him_ext
 
 #d
-
+precip_him_ext <- crop(precip, him_ext)
+precip_him_ext
+#resulting dimensions: 323, 668, 1
+dim(precip_him_ext)
 ```
 
 ### 2. Printing Maps (20 points)
@@ -78,12 +89,21 @@ d.  Change the palette to one from [ColorBrewer](https://colorbrewer2.org) for s
 
 ```{r}
 #a 
+plot(precip_him_ext)
 
 #b
+plot(precip_him_ext, main = "Precipitation in The Himalayn Extent")
 
 #c
+plot(precip_him_ext, 
+     main = "Precipitation in The Himalayn Extent",
+     col = topo.colors(35))
 
 #d
+precip_cols <- hcl.colors(n = 50, palette = "BuPu",rev = TRUE)
+plot(precip_him_ext, 
+     main = "Precipitation in The Himalayn Extent",
+     col = precip_cols)
 ```
 
 ### 3. Working with Vector Data in `terra` (20 points)
@@ -102,12 +122,28 @@ d.  Add labels to the points representing the peaks to the plot.
 
 ```{r}
 #a
+him_peaks <- data.frame(peak = c("K2", "Annapurna", "Mount Everest"),
+                       lat = c(35.93, 28.53, 28.05),
+                       long = c(76.50, 83.81, 86.91))
+him_peaks
 
 #b
+him_peaks_vector <- vect(him_peaks, crs = crs(precip_him_ext))
+him_peaks_vector
 
 #c
+plot(precip_him_ext, 
+     main = "Precipitation in The Himalayn Extent",
+     col = precip_cols)
+plot(him_peaks_vector, add = TRUE)
 
 #d
+plot(precip_him_ext, 
+     main = "Precipitation in The Himalayn Extent",
+     col = precip_cols)
+plot(him_peaks_vector, add = TRUE)
+text(him_peaks_vector, labels = "peak", pos = 4)
+
 ```
 
 ### 4. Modifying Raster Values (20 points)
@@ -122,12 +158,30 @@ d.  Plot the Himalayan elevation data.
 
 ```{r}
 #a
+elev <- rast("../data_raw/data_raw/image_files/global_elevation.tif")
+elev
+# units: I am going to meters based on max value
 
 #b
+elev_ft <- elev * 3.28084
+# I am not positive that this will be the case for raster data as well?
 
 #c
+elev_him_ext <- crop(elev, him_ext)
+elev_him_ext
 
 #d
+plot(elev_him_ext, 
+     main = "Elevation in The Himalayn Extent",
+     col = precip_cols)
+
+#in feet for fun:
+elev_him_ext_ft <- crop(elev_ft, him_ext)
+
+plot(elev_him_ext_ft, 
+     main = "Elevation in The Himalayn Extent (ft)",
+     col = precip_cols)
+# yay looks like b actually worked
 ```
 
 ### 5. Converting Raster Objects to Spatial Vector Objects (20 points)
@@ -148,16 +202,29 @@ f.  Save your final plot to the correct sub-directory in your RStudio Project.
 
 ```{r}
 #a
+alpine_min <- 13000
 
 #b
+elev_high <- elev_him_ext_ft > alpine_min
 
 #c
+elev_high[elev_high] <- NA
 
 #d
+low_polygon <- as.polygons(elev_high)
 
 #e
+plot(precip_him_ext, col = precip_cols,
+     main = "Himalayan Precipitation Above 13000ft")
+polys(x = low_polygon, col = "brown", border = NA, alpha = 0.5) 
 
 #f
+png(filename = "../data_raw/data_raw/image_files/himalaya_precip_above_13000ft.png")
+plot(precip_him_ext, col = precip_cols,
+     main = "Himalayan Precipitation Above 13000ft")
+polys(x = low_polygon, col = "brown", border = NA, alpha = 0.5) 
+dev.off()
+
 ```
 
 ### 6. OPTIONAL: Making maps with `ggplot` and `tidyterra`

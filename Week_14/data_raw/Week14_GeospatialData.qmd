@@ -76,7 +76,10 @@ All the data we will use in this lesson come from the [WorldClim](https://www.wo
 To read raster data into R, we use the `rast()` function from the terra library.
 
 ```{r read-temperature-data}
-temp_data <- rast()
+unzip(zipfile = "../images/image_files.zip", exdir = "images")
+list.files("data")
+
+temp_data <- rast("../data_raw/data_raw/image_files/global_temperature.tif")
 ```
 
 With raster data, they will all (ideally) contain metadata - we can see those metadata by running a line of code with the name of the variable that that we read the raster into:
